@@ -19,10 +19,7 @@ async function main() {
   app.set('trust proxy', 1);
 
   app.use(helmet());
-  app.use(cors({
-    origin: '*',
-    credentials: true,
-  }));
+  app.use(cors({ origin: '*', credentials: true }));
   app.use(express.json());
 
   const limiter = rateLimit({
@@ -30,6 +27,7 @@ async function main() {
     max: 100,
     standardHeaders: true,
     legacyHeaders: false,
+    validate: { xForwardedForHeader: false }
   });
   app.use(limiter);
 
